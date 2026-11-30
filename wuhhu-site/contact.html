@@ -1,78 +1,301 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Wuhhu</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | WUHHU</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
   <style>
-    /* ---------- One-box contact layout ---------- */
-.contact-box {
-  background: var(--chalk);
-  border: 1px solid #b9bcbe;
-  box-shadow: 0 14px 36px rgba(30, 34, 39, 0.22), 0 3px 8px rgba(30, 34, 39, 0.12);
-  padding: clamp(1.5rem, 5vw, 3rem);
-  margin: 2.5rem 0 3rem;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.contact-email h2 { font-size: clamp(2rem, 5vw, 3rem); }
+    :root {
+      --blue: #416db2;
+      --cream: #f1eee7;
+      --black: #090a0d;
+    }
 
-.contact-email a {
-  display: inline-block;
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 4.5vw, 2.5rem);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  word-break: break-word;
-}
-.contact-social h2 { margin-top: 0; }
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-.contact-email p,
-.contact-social p { margin-top: 0; }
+    /* HEADER */
 
-.contact-email a { font-size: 1.25rem; font-weight: 700; }
+    .site-header {
+      min-height: 90px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+      background: #090a0d;
+    }
 
-.contact-socials {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding-top: 2rem;
-  border-top: var(--edge);
-}
+    .brand img {
+      width: 150px;
+      display: block;
+    }
 
-.contact-social {
-  background: var(--concrete);
-  border: var(--edge);
-  box-shadow: 4px 4px 0 var(--ink);
-  padding: 1.1rem 1.1rem 1.4rem;
-}
+    .site-header nav {
+      display: flex;
+      gap: 30px;
+    }
 
-.contact-social a { font-weight: 700; }
+    .site-header nav a {
+      color: white;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      transition: .3s;
+    }
 
-.photo-link { display: block; margin: 0.75rem 0; }
+    .site-header nav a:hover,
+    .site-header nav a[aria-current="page"] {
+      color: var(--blue);
+    }
 
-.photo-link img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border: var(--edge);
-  transition: transform 0.12s ease;
-}
+    /* MAIN CONTACT SECTION */
 
-.photo-link:hover img { transform: translate(2px, 2px); }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 75px 8%;
+    }
 
-@media (prefers-reduced-motion: reduce) {
-  .photo-link img { transition: none; }
-}
+    .contact-layout {
+      width: 100%;
+      max-width: 1400px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 7%;
+    }
+
+    /* LEFT SIDE */
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      margin-bottom: 25px;
+    }
+
+    .contact-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(65px, 9vw, 125px);
+      font-weight: 500;
+      line-height: .85;
+      letter-spacing: -4px;
+      margin-bottom: 30px;
+    }
+
+    .contact-content h1 span {
+      color: var(--blue);
+      display: block;
+    }
+
+    .intro {
+      color: rgba(241,238,231,.7);
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 390px;
+      margin-bottom: 45px;
+    }
+
+    /* CONTACT LINKS */
+
+    .contact-detail {
+      padding: 22px 0;
+      border-top: 1px solid rgba(255,255,255,.25);
+    }
+
+    .contact-detail:last-child {
+      border-bottom: 1px solid rgba(255,255,255,.25);
+    }
+
+    .contact-detail h2 {
+      color: var(--blue);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-detail a {
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.5vw, 29px);
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .contact-detail a:hover {
+      color: var(--blue);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* RIGHT SIDE PHOTO */
+
+    .contact-image {
+      position: relative;
+      width: 100%;
+      height: 580px;
+    }
+
+    .contact-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(35%);
+      display: block;
+    }
+
+    .image-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 25px;
+      background: linear-gradient(transparent, rgba(0,0,0,.8));
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+      min-height: 85px;
+      padding: 20px 5%;
+      border-top: 1px solid rgba(255,255,255,.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background: #090a0d;
+    }
+
+    .site-footer strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      letter-spacing: 6px;
+    }
+
+    .site-footer span {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+
+      .site-header {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+      }
+
+      .site-header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .site-header nav a {
+        font-size: 9px;
+      }
+
+      main {
+        padding: 55px 7%;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .contact-content h1 {
+        font-size: 75px;
+      }
+
+      .contact-image {
+        height: 420px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .contact-content h1 {
+        font-size: 62px;
+      }
+
+      .contact-image {
+        height: 330px;
+      }
+
+      .social-links {
+        gap: 20px;
+      }
+    }
+
   </style>
 </head>
+
 <body>
+
+  <!-- HEADER -->
+
   <header class="site-header">
+
     <a class="brand" href="index.html">
       <img src="headers.png" alt="WUHHU home">
     </a>
+
     <nav aria-label="Main navigation">
       <a href="members.html">Members</a>
       <a href="whoarewe.html">Who Are We</a>
@@ -80,40 +303,88 @@
       <a href="ourwork.html">Our Work</a>
       <a href="contact.html" aria-current="page">Contact</a>
     </nav>
+
   </header>
 
+  <!-- CONTACT CONTENT -->
+
   <main>
-    <h1>Contact the team</h1>
-    <p class="intro">Want to book us, collaborate, or say hello?</p>
 
-<section class="contact-box" aria-label="Ways to reach us">
-  <div class="contact-email">
-    <h2>Email</h2>
-    <p>Bookings, collabs, and questions.</p>
-    <a href="mailto:hello@example.com">hello@example.com</a>
-  </div>
+    <section class="contact-layout">
 
-  <div class="contact-socials">
-    <div class="contact-social">
-      <h2>Instagram</h2>
-      <a class="photo-link" href="https://www.instagram.com/wuhiphopunion/" target="_blank" rel="noopener">
-        <img src="insta.jpg" alt="WUHHU on Instagram, @wuhiphopunion">
-      </a>
-      <a href="https://www.instagram.com/wuhiphopunion/" target="_blank" rel="noopener">@wuhiphopunion</a>
-    </div>
+      <div class="contact-content">
 
-    <div class="contact-social">
-      <h2>TikTok</h2>
-      <p>Watch our clips.</p>
-      <a href="https://www.tiktok.com/@yourhandle" target="_blank" rel="noopener">@yourhandle</a>
-    </div>
-  </div>
-</section>
+        <p class="eyebrow">WUHHU • LET'S TALK</p>
+
+        <h1>
+          LET'S
+          <span>CONNECT.</span>
+        </h1>
+
+        <p class="intro">
+          Interested in collaborating, booking WUHHU,
+          or just want to say hello? We'd love to hear from you.
+          Let's make something happen.
+        </p>
+
+        <div class="contact-detail">
+
+          <h2>GET IN TOUCH</h2>
+
+          <a href="mailto:YOUR-EMAIL-HERE">
+            YOUR-EMAIL-HERE ↗
+          </a>
+
+        </div>
+
+        <div class="contact-detail">
+
+          <h2>FOLLOW OUR MOVEMENT</h2>
+
+          <div class="social-links">
+
+            <a href="https://www.instagram.com/wuhiphopunion/"
+               target="_blank" rel="noopener">
+              INSTAGRAM ↗
+            </a>
+
+            <a href="https://www.tiktok.com/@yourhandle"
+               target="_blank" rel="noopener">
+              TIKTOK ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- REPLACE WITH YOUR TEAM PHOTO -->
+
+      <div class="contact-image">
+
+        <img src="team.jpg" alt="WUHHU dance team">
+
+        <div class="image-caption">
+          WUHHU — DANCE • COMMUNITY • CULTURE
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
+
   <footer class="site-footer">
+
     <strong>WUHHU</strong>
+
     <span>WashU's Premier Hip Hop Team</span>
+
   </footer>
+
 </body>
 </html>
+
