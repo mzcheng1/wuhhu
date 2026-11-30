@@ -83,103 +83,88 @@
 
 .contact-layout {
   width: 100%;
-  max-width: 1500px;
-  margin: auto;
+  max-width: 1450px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.35fr .9fr;
   align-items: start;
-  gap: 4%;
+  gap: 35px;
 }
-
     /* LEFT SIDE */
 
-    .contact-content {
-      position: relative;
-      z-index: 2;
-    }
+.contact-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
 
-    .eyebrow {
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 5px;
-      margin-bottom: 25px;
-    }
 .contact-content h1 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(65px, 7.5vw, 110px);
+  font-size: clamp(75px, 8vw, 125px);
   font-weight: 500;
   line-height: .95;
-  letter-spacing: -3px;
-  margin-bottom: 30px;
+  letter-spacing: -4px;
   white-space: nowrap;
+  margin-bottom: 35px;
+  color: #172033;
 }
 
 .contact-content h1 span {
-  color: var(--blue);
+  color: #416db2;
   display: inline;
 }
 
-    .intro {
-      color: rgba(241,238,231,.7);
-      font-size: 14px;
-      line-height: 1.9;
-      max-width: 390px;
-      margin-bottom: 45px;
-    }
+.intro {
+  font-size: 21px;
+  line-height: 1.5;
+  color: #52627d;
+  max-width: 800px;
+  margin-bottom: 25px;
+}
 
-    /* CONTACT LINKS */
+.contact-detail {
+  padding: 25px;
+  border-top: none;
+}
 
-    .contact-detail {
-      padding: 22px 0;
-      border-top: 1px solid rgba(255,255,255,.25);
-    }
+.contact-detail h2 {
+  color: #416db2;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
 
-    .contact-detail:last-child {
-      border-bottom: 1px solid rgba(255,255,255,.25);
-    }
+.contact-detail a {
+  color: #172033;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  text-decoration: none;
+}
 
-    .contact-detail h2 {
-      color: var(--blue);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
+.contact-content > .contact-detail:first-of-type {
+  margin-top: 20px;
+}
 
-    .contact-detail a {
-      color: var(--cream);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 2.5vw, 29px);
-      text-decoration: none;
-      transition: .3s;
-    }
+.contact-content {
+  background: transparent;
+}
 
-    .contact-detail a:hover {
-      color: var(--blue);
-    }
+.contact-content .contact-detail {
+  background: #f0f3fa;
+  margin: 0 0 15px;
+}
 
-    .social-links {
-      display: flex;
-      gap: 30px;
-      flex-wrap: wrap;
-    }
-
-    .social-links a {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
+.social-links {
+  display: flex;
+  gap: 30px;
+}
 
     /* RIGHT SIDE PHOTO */
-
 .contact-image {
   position: relative;
-  width: 110%;
-  height: 680px;
-  margin-left: 0;
-  margin-top: 0;
+  width: 100%;
+  height: 620px;
+  margin: 0;
   overflow: hidden;
 }
 
@@ -188,21 +173,10 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.15);
   filter: none !important;
+  transform: scale(1.08);
   display: block;
 }
-    .image-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      padding: 25px;
-      background: linear-gradient(transparent, rgba(0,0,0,.8));
-      font-size: 11px;
-      letter-spacing: 3px;
-      font-weight: 700;
-    }
 
     /* FOOTER */
 
@@ -250,8 +224,12 @@
       }
 
       main {
-        padding: 55px 7%;
-      }
+      flex: 1;
+  display: flex;
+  align-items: flex-start;
+  padding: 90px 5% 70px;
+  background: #f5f7fc;
+}
 
       .contact-layout {
         grid-template-columns: 1fr;
@@ -272,20 +250,35 @@
       }
     }
 
-    @media (max-width: 450px) {
-      .contact-content h1 {
-        font-size: 62px;
-      }
+@media (max-width: 800px) {
+  main {
+    padding: 45px 6%;
+  }
 
-      .contact-image {
-        height: 330px;
-      }
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
 
-      .social-links {
-        gap: 20px;
-      }
-    }
+  .contact-content h1 {
+    font-size: clamp(55px, 11vw, 85px);
+    white-space: normal;
+  }
 
+  .intro {
+    font-size: 16px;
+  }
+
+  .contact-image {
+    width: 100%;
+    height: 450px;
+  }
+
+  .contact-detail a {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+}
   </style>
 </head>
 
