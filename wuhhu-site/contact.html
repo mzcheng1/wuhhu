@@ -158,6 +158,42 @@
   display: flex;
   gap: 30px;
 }
+    
+/* SOCIAL MEDIA HOVER BOXES */
+
+.social-card {
+  background: #f0f3fa;
+  padding: 25px;
+  margin-bottom: 15px;
+  border: 1px solid transparent;
+  transition: all .3s ease;
+  cursor: pointer;
+}
+
+.social-card h2 {
+  color: #416db2;
+  transition: color .3s ease;
+}
+
+.social-card a {
+  color: #172033;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+/* HOVER EFFECT */
+
+.social-card:hover {
+  background: #416db2;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(65,109,178,.2);
+}
+
+.social-card:hover h2,
+.social-card:hover a {
+  color: #ffffff;
+}
+
 
     /* RIGHT SIDE PHOTO */
 .contact-image {
@@ -338,13 +374,16 @@
                target="_blank" rel="noopener">
               INSTAGRAM ↗
             </a>
+                  </div>
+<!-- TIKTOK BOX -->
+<div class="contact-detail social-card">
+  <h2>TIKTOK</h2>
+  <a href="https://www.tiktok.com/@yourhandle"
+     target="_blank" rel="noopener">
+    @yourhandle ↗
+  </a>
+</div>
 
-            <a href="https://www.tiktok.com/@yourhandle"
-               target="_blank" rel="noopener">
-              TIKTOK ↗
-            </a>
-
-          </div>
 
         </div>
 
