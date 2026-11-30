@@ -87,7 +87,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  align-items: start;
+  align-items: stretch;   /* was: start */
   gap: 45px;
 }
 /* LEFT SIDE */
@@ -202,12 +202,15 @@
 .contact-image {
   position: relative;
   width: 100%;
-  height: 680px;
+  height: auto;           /* was: 680px */
+  min-height: 0;
   overflow: hidden;
   margin: 0;
 }
 
 .contact-image img {
+  position: absolute;     /* keeps the photo from forcing the row taller */
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
