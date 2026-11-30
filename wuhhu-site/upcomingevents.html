@@ -241,11 +241,12 @@ body {
 }
 
 /* FOOTER */
+/* FOOTER */
 
 .hero-bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
+  position: relative;
+  bottom: auto;
+  left: auto;
   width: 100%;
   min-height: 85px;
   padding: 10px 4%;
@@ -255,6 +256,7 @@ body {
   justify-content: space-between;
   align-items: center;
   z-index: 5;
+  margin-top: auto;
 }
 
 .bottom-logo {
@@ -472,13 +474,6 @@ body {
 
   </div>
 
-
-  <div class="hero-bottom">
-    <span class="bottom-logo">WUHHU</span>
-    <span class="tagline">
-      DANCE • COMMUNITY • CULTURE
-    </span>
-  </div>
 </main>
   <section class="gallery">
   <img class="reveal" src="wrist.png" alt="Wrist">
@@ -486,6 +481,12 @@ body {
   <img class="reveal" src="impt.png" alt="Impt">
 </section>
 
+  <div class="hero-bottom">
+    <span class="bottom-logo">WUHHU</span>
+    <span class="tagline">
+      DANCE • COMMUNITY • CULTURE
+    </span>
+  </div>
 <script>
     (function () {
       var gallery = document.querySelector('.gallery');
