@@ -405,27 +405,38 @@ body {
 }
 
 /* Scroll reveal (only hides images if JavaScript is running) */
-.js .reveal {
+
+/* SCROLL REVEAL ANIMATION */
+
+.js .gallery .reveal {
   opacity: 0;
   transform: translateY(60px);
-  transition: opacity .9s ease, transform .9s ease;
+  transition: opacity 1s ease, transform 1s ease;
 }
 
-.js .reveal.visible {
+.js .gallery .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.js .reveal:nth-child(2) { transition-delay: .2s; }
-.js .reveal:nth-child(3) { transition-delay: .4s; }
+/* Stagger image animations */
+.js .gallery .reveal:nth-child(2) {
+  transition-delay: .2s;
+}
 
+.js .gallery .reveal:nth-child(3) {
+  transition-delay: .4s;
+}
+
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal {
+  .js .gallery .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
 }
+
     </style>
   </header>
 
@@ -487,38 +498,45 @@ body {
       DANCE • COMMUNITY • CULTURE
     </span>
   </div>
+
 <script>
-    (function () {
-      var gallery = document.querySelector('.gallery');
-      var imgs = document.querySelectorAll('.gallery img');
-      if (!gallery || !imgs.length) return;
+document.addEventListener("DOMContentLoaded", function () {
 
-      imgs.forEach(function (img) {
-        img.style.opacity = '0';
-        img.style.transform = 'translateY(60px)';
-        img.style.transition = 'opacity .9s ease, transform .9s ease';
-      });
+  // Enable scroll animations
+  document.documentElement.classList.add("js");
 
-      var shown = false;
-      function check() {
-        if (shown) return;
-        if (gallery.getBoundingClientRect().top < window.innerHeight * 0.85) {
-          shown = true;
-          imgs.forEach(function (img, i) {
-            setTimeout(function () {
-              img.style.opacity = '1';
-              img.style.transform = 'translateY(0)';
-            }, i * 250);
-          });
-        }
+  // Select gallery images
+  const images = document.querySelectorAll(".gallery .reveal");
+
+  // If there are no images, stop
+  if (!images.length) return;
+
+  // Show images when they enter the screen
+  const observer = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+
+        // Stop observing once the image appears
+        observer.unobserve(entry.target);
       }
 
-      window.addEventListener('scroll', check, { passive: true });
-      window.addEventListener('resize', check);
-      window.addEventListener('load', check);
-      check();
-    })();
-  </script>
+    });
+
+  }, {
+    threshold: 0.15
+  });
+
+  // Watch each image
+  images.forEach(image => {
+    observer.observe(image);
+  });
+
+});
+</script>
+
   
 </body>
 </html>
