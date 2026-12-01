@@ -489,7 +489,7 @@ a:hover { color: var(--ink); }
  
 .site-header nav a[aria-current="page"] {
   background: var(--brick);
-  color: var(--chalk);
+  color: var(--blue);
   border-color: var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
 }
