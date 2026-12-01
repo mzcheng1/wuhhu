@@ -236,11 +236,13 @@ footer {
 .showcase-section { margin-top: 3rem; }
 /* showcase headings */
 .showcase-section h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 500;
-  letter-spacing: -1px;
-  color: #141a2b;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+    color: #416db2;
+  margin-bottom: 1.25rem;
 }
 .video-placeholder { width: 100%; aspect-ratio: 16 / 9; display: grid; place-items: center; border-radius: 16px; color: #fff; background: #171717; font-family: "Nunito", sans-serif; }
 .video-grid {
