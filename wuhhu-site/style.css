@@ -20,16 +20,17 @@ body {
   font-family: system-ui, sans-serif;
 }
 .site-header {
-  min-height: 78px;
-  padding: 0 clamp(1.25rem, 6vw, 5rem);
-  padding-right: clamp(3rem, 10vw, 9rem);
+  min-height: 90px;
+  padding: 0 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   color: white;
   background: var(--header-blue);
+  border-bottom: 1px solid rgba(255, 255, 255, .25);
 }
+
 
 .brand {
   color: inherit;
@@ -39,8 +40,8 @@ body {
   text-decoration: none;
 }
 .brand img {
-  height: 50px;
-  width: auto;
+  width: 150px;
+  height: auto;
   display: block;
 }
 
@@ -466,17 +467,26 @@ a:hover { color: var(--ink); }
 .site-header nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
+  gap: 30px;
 }
  
 .site-header nav a {
-  font-family: var(--display);
-  font-size: 1.1rem;
-  letter-spacing: 0.04em;
+  padding: .45rem 0;
+  border-bottom: 2px solid transparent;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   text-decoration: none;
-  color: var(--ink);
-  padding: 0.3rem 0.7rem;
-  border: 3px solid transparent;
+  transition: color .3s, border-color .3s;
+}
+/* hover + the page you're currently on */
+.site-header nav a:hover,
+.site-header nav a[aria-current="page"] {
+  color: var(--blue);
+  border-color: var(--blue);
 }
  
 .site-header nav a:hover { border-color: var(--ink); color: var(--ink); }
@@ -655,5 +665,22 @@ button.button {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+  @media (max-width: 650px) {
+  .site-header {
+    padding: 20px;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .site-header nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .site-header nav a {
+    font-size: 9px;
   }
 }
