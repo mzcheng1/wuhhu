@@ -20,7 +20,9 @@ body {
   font-family: system-ui, sans-serif;
 }
   /* HEADER */
-
+:root {
+  --blue: #416db2;   /* the Upcoming Events blue */
+}
     .site-header {
       min-height: 90px;
       padding: 0 5%;
